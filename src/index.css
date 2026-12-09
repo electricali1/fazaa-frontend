@@ -1,7 +1,70 @@
-.error{
-    color: red
+/* ===== Theme variables (change colors here, every page uses them) ===== */
+:root {
+  --primary: #0f766e;      /* main teal: buttons, links */
+  --primary-dark: #115e59; /* hover color */
+  --secondary: #f59e0b;    /* amber: highlights, badges */
+  --background: #f8fafc;   /* page background */
+  --surface: #ffffff;      /* cards, forms, navbar */
+  --text: #1e293b;         /* normal text */
+  --muted: #64748b;        /* small grey text */
+  --border: #e2e8f0;       /* lines around cards and inputs */
+  --danger: #dc2626;       /* errors, delete buttons */
+  --radius: 10px;          /* rounded corners */
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
-nav a{
-    margin-right: 10px
+/* ===== Basic reset ===== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font);
+  background-color: var(--background);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+/* ===== Small helpers ===== */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.error {
+  color: var(--danger);
+}
+
+nav a {
+  margin-right: 10px;
 }
