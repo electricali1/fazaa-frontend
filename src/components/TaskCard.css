@@ -1,0 +1,35 @@
+.task-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 1.1rem;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+}
+
+.task-card:hover {
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.task-card-category {
+  align-self: flex-start;
+  font-size: 0.8rem;
+  color: darkgreen;
+  background-color: #dcfce7;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+}
+
+.task-card-price {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: darkgreen;
+}
+
+.task-card-details {
+  list-style: none;
+  font-size: 0.9rem;
+}
