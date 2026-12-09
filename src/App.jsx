@@ -1,10 +1,11 @@
-// App: the main component. Routes will be added on Day 2.
+import { Routes, Route } from "react-router";
+import Landing from "./pages/Landing/Landing";
+
 function App() {
   return (
-    <main className="container">
-      <h1>Fazaa</h1>
-      <p className="muted">Post a task, get paid help.</p>
-    </main>
+    <Routes>
+      <Route path="/" element={<Landing />} />
+    </Routes>
   );
 }
 
