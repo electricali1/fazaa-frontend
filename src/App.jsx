@@ -6,6 +6,7 @@ import TaskDetails from "./pages/TaskDetails/TaskDetails";
 import TaskForm from "./pages/TaskForm/TaskForm";
 import MyTasks from "./pages/MyTasks/MyTasks";
 import MyApplications from "./pages/MyApplications/MyApplications";
+import Profile from "./pages/Profile/Profile";
 import NotFound from "./pages/NotFound/NotFound";
 
 function App() {
@@ -21,6 +22,7 @@ function App() {
         <Route path="/tasks/:taskId/edit" element={<TaskForm />} />
         <Route path="/my-tasks" element={<MyTasks />} />
         <Route path="/my-applications" element={<MyApplications />} />
+        <Route path="/profile/:userId" element={<Profile />} />
 
         {/* any url that is not listed above */}
         <Route path="*" element={<NotFound />} />
