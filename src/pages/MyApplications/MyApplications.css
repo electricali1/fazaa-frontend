@@ -1,0 +1,65 @@
+.my-apps-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.my-apps-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 1rem;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.my-apps-title {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.my-apps-status {
+  text-transform: capitalize;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  color: #fff;
+}
+
+.app-pending {
+  background-color: royalblue;
+}
+
+.app-accepted {
+  background-color: green;
+}
+
+.app-rejected {
+  background-color: crimson;
+}
+
+.my-apps-whatsapp {
+  background-color: #25d366;
+  color: #fff;
+  padding: 0.4rem 0.9rem;
+  border-radius: var(--radius);
+  font-weight: 600;
+}
+
+.my-apps-whatsapp:hover {
+  text-decoration: none;
+}
+
+.my-apps-withdraw {
+  background: none;
+  border: 1px solid var(--danger);
+  color: var(--danger);
+  padding: 0.35rem 0.9rem;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
