@@ -1,0 +1,49 @@
+.task-details-category {
+  display: inline-block;
+  font-size: 0.85rem;
+  color: darkgreen;
+  background-color: #dcfce7;
+  padding: 0.15rem 0.7rem;
+  border-radius: 999px;
+  margin-bottom: 0.5rem;
+}
+
+.task-details-status {
+  text-transform: capitalize;
+  color: var(--muted);
+  margin-bottom: 1rem;
+}
+
+.task-details-info,
+.task-details-owner {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.task-details-price {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: darkgreen;
+}
+
+.task-details h2 {
+  font-size: 1.1rem;
+  margin-bottom: 0.4rem;
+}
+
+.task-details-owner a {
+  color: darkgreen;
+  font-weight: 600;
+}
+
+.task-details-badge {
+  margin-left: 0.5rem;
+  font-size: 0.75rem;
+  color: #fff;
+  background-color: purple;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+}
