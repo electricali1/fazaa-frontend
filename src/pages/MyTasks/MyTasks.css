@@ -1,0 +1,64 @@
+.my-tasks-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.my-tasks-new {
+  background-color: darkgreen;
+  color: #fff;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius);
+  font-weight: 600;
+}
+
+.my-tasks-new:hover {
+  text-decoration: none;
+  opacity: 0.9;
+}
+
+.my-tasks-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.my-tasks-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.my-tasks-title {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.my-tasks-status {
+  text-transform: capitalize;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  color: #fff;
+}
+
+.status-open {
+  background-color: green;
+}
+
+.status-full {
+  background-color: orange;
+}
+
+.status-done {
+  background-color: gray;
+}

@@ -4,6 +4,7 @@ import Landing from "./pages/Landing/Landing";
 import TaskList from "./pages/TaskList/TaskList";
 import TaskDetails from "./pages/TaskDetails/TaskDetails";
 import TaskForm from "./pages/TaskForm/TaskForm";
+import MyTasks from "./pages/MyTasks/MyTasks";
 import NotFound from "./pages/NotFound/NotFound";
 
 function App() {
@@ -17,6 +18,7 @@ function App() {
         <Route path="/tasks/new" element={<TaskForm />} />
         <Route path="/tasks/:taskId" element={<TaskDetails />} />
         <Route path="/tasks/:taskId/edit" element={<TaskForm />} />
+        <Route path="/my-tasks" element={<MyTasks />} />
 
         {/* any url that is not listed above */}
         <Route path="*" element={<NotFound />} />
