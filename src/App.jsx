@@ -3,6 +3,7 @@ import Navbar from "./components/Navbar";
 import Landing from "./pages/Landing/Landing";
 import TaskList from "./pages/TaskList/TaskList";
 import TaskDetails from "./pages/TaskDetails/TaskDetails";
+import TaskForm from "./pages/TaskForm/TaskForm";
 import NotFound from "./pages/NotFound/NotFound";
 
 function App() {
@@ -13,7 +14,9 @@ function App() {
       <Routes>
         <Route path="/" element={<Landing />} />
         <Route path="/tasks" element={<TaskList />} />
+        <Route path="/tasks/new" element={<TaskForm />} />
         <Route path="/tasks/:taskId" element={<TaskDetails />} />
+        <Route path="/tasks/:taskId/edit" element={<TaskForm />} />
 
         {/* any url that is not listed above */}
         <Route path="*" element={<NotFound />} />
