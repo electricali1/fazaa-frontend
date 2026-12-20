@@ -7,12 +7,13 @@ function Signup() {
   const [error, setError] = useState("");
   const [formData, setFormData] = useState({
     username: "",
+    email: "",
     password: "",
     passwordConf: "",
   });
   const [ submitting, setSubmitting ] = useState(false)
 
-  const { username, password, passwordConf } = formData;
+  const { username, email, password, passwordConf } = formData;
 
   function handleChange(event){
     setError("");
@@ -28,17 +29,17 @@ function Signup() {
       await signUp(formData);
       navigate('/sign-in')
     } catch (err) {
-      setError(err.response.data.message);
+      setError(err.response?.data?.err || "Something went wrong, try again");
       setSubmitting(false)
     }
   }
 
   function isFormInvalid(){
-    return !(username && password && password === passwordConf);
+    return !(username && email && password && password === passwordConf);
   };
 
   return (
-    <main>
+    <main className="container">
       <h1>Sign Up</h1>
       <p className="error">{error}</p>
       <form onSubmit={handleSubmit}>
@@ -49,6 +50,17 @@ function Signup() {
             id="username"
             value={username}
             name="username"
+            onChange={handleChange}
+            required
+          />
+        </div>
+        <div>
+          <label htmlFor="email">Email:</label>
+          <input
+            type="email"
+            id="email"
+            value={email}
+            name="email"
             onChange={handleChange}
             required
           />
@@ -77,7 +89,7 @@ function Signup() {
         </div>
         <div>
           <button disabled={isFormInvalid() || submitting}>{submitting ? 'Signing up...' : 'Sign Up'}</button>
-          <button onClick={() => navigate("/")}>Cancel</button>
+          <button type="button" onClick={() => navigate("/")}>Cancel</button>
         </div>
       </form>
     </main>
