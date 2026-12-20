@@ -1,6 +1,7 @@
 import { Routes, Route } from "react-router";
 import Navbar from "./components/Navbar";
 import Landing from "./pages/Landing/Landing";
+import SignupPage from "./pages/SignupPage";
 import TaskList from "./pages/TaskList/TaskList";
 import TaskDetails from "./pages/TaskDetails/TaskDetails";
 import TaskForm from "./pages/TaskForm/TaskForm";
@@ -18,6 +19,7 @@ function App() {
 
       <Routes>
         <Route path="/" element={<Landing />} />
+        <Route path="/sign-up" element={<SignupPage />} />
         <Route path="/tasks" element={<TaskList />} />
         <Route path="/tasks/new" element={<TaskForm />} />
         <Route path="/tasks/:taskId" element={<TaskDetails />} />
