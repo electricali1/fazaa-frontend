@@ -8,6 +8,7 @@ import MyTasks from "./pages/MyTasks/MyTasks";
 import MyApplications from "./pages/MyApplications/MyApplications";
 import Profile from "./pages/Profile/Profile";
 import EditProfile from "./pages/EditProfile/EditProfile";
+import Notifications from "./pages/Notifications/Notifications";
 import NotFound from "./pages/NotFound/NotFound";
 
 function App() {
@@ -25,6 +26,7 @@ function App() {
         <Route path="/my-applications" element={<MyApplications />} />
         <Route path="/profile/edit" element={<EditProfile />} />
         <Route path="/profile/:userId" element={<Profile />} />
+        <Route path="/notifications" element={<Notifications />} />
 
         {/* any url that is not listed above */}
         <Route path="*" element={<NotFound />} />
