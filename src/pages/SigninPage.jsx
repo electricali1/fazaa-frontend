@@ -1,4 +1,3 @@
-// src/components/SignInForm/SignInForm.jsx
 
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
@@ -24,19 +23,19 @@ const SignInForm = ({ setUser }) => {
       const signedInUser = await signIn(formData);
 
       setUser(signedInUser);
-      navigate('/dashboard');
+      navigate('/tasks');
     } catch (err) {
-      setError(err?.response?.data?.message || 'Unable to sign in. Please try again.');
+      setError(err?.response?.data?.err || 'Unable to sign in. Please try again.');
     }
   };
 
   return (
-    <main>
+    <main className='container'>
       <h1>Sign In</h1>
       <p className='error'>{error}</p>
       <form autoComplete='off' onSubmit={handleSubmit}>
         <div>
-          <label htmlFor='email'>Username:</label>
+          <label htmlFor='username'>Username:</label>
           <input
             type='text'
             autoComplete='off'
