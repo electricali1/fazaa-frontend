@@ -14,8 +14,32 @@
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
 
+.task-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.task-card-full {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #fff;
+  background-color: orange;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+}
+
+.task-card-company {
+  margin-left: 0.5rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #fff;
+  background-color: purple;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+}
+
 .task-card-category {
-  align-self: flex-start;
   font-size: 0.8rem;
   color: darkgreen;
   background-color: #dcfce7;
