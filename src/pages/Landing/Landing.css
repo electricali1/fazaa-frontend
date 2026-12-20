@@ -1,4 +1,58 @@
+.landing-hero {
+  padding: 2rem 0;
+}
+
+.landing-hero h1 {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.landing-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+
 .landing-link {
   color: darkgreen;
   font-weight: 600;
+}
+
+.landing-post {
+  background-color: darkgreen;
+  color: #fff;
+  font-weight: 600;
+  padding: 0.6rem 1.2rem;
+  border-radius: var(--radius);
+}
+
+.landing-post:hover {
+  text-decoration: none;
+  opacity: 0.9;
+}
+
+.landing-subtitle {
+  font-size: 1.2rem;
+  margin-bottom: 0.75rem;
+}
+
+.landing-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.landing-chip {
+  color: darkgreen;
+  background-color: #dcfce7;
+  padding: 0.4rem 1rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+}
+
+.landing-chip:hover {
+  text-decoration: none;
+  background-color: #bbf7d0;
 }
