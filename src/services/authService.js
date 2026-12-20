@@ -7,8 +7,9 @@ async function signUp(formData){
 
 async function signIn(formData){
     const response = await api.post('/auth/sign-in',formData)
-    localStorage.setItem('token', response.data.accessToken);
-    return response.data.user
+    const token = response.data.token
+    localStorage.setItem('token', token);
+    return JSON.parse(atob(token.split('.')[1]))
 }
 
 
