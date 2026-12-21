@@ -1,4 +1,5 @@
 import { Link } from 'react-router'
+import NotificationBell from './NotificationBell'
 import './Navbar.css'
 
 function Navbar({ user, handleLogout }) {
@@ -15,6 +16,7 @@ function Navbar({ user, handleLogout }) {
             <Link to='/my-tasks'>My tasks</Link>
             <Link to='/my-applications'>My applications</Link>
             <Link to={`/profile/${user._id}`}>Profile</Link>
+            <NotificationBell />
             <button onClick={handleLogout}>Sign Out</button>
           </>
         ) : (
