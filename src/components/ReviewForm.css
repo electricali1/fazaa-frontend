@@ -1,0 +1,36 @@
+.review-form {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.4rem;
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+}
+
+.review-form-title {
+  font-weight: 600;
+}
+
+.review-form textarea {
+  width: 100%;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.review-form button[type="submit"] {
+  padding: 0.45rem 1.1rem;
+  border-radius: var(--radius);
+  border: 1px solid darkgreen;
+  background-color: darkgreen;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.review-form-sent {
+  margin-top: 0.75rem;
+  color: darkgreen;
+  font-weight: 600;
+}
