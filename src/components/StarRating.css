@@ -1,0 +1,13 @@
+.stars {
+  color: #f59e0b;
+  letter-spacing: 0.1rem;
+}
+
+.stars-input button {
+  background: none;
+  border: none;
+  padding: 0 0.1rem;
+  font-size: 1.6rem;
+  color: #f59e0b;
+  cursor: pointer;
+}

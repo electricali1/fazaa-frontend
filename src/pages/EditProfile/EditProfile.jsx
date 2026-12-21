@@ -1,5 +1,6 @@
-import { useState } from "react";
-import { Link } from "react-router";
+import { useEffect, useState } from "react";
+import { Link, useNavigate } from "react-router";
+import * as userService from "../../services/userService";
 import "./EditProfile.css";
 
 const areas = [
@@ -15,7 +16,10 @@ const areas = [
   "Other",
 ];
 
-function EditProfile() {
+function EditProfile({ user }) {
+  const navigate = useNavigate();
+  const [error, setError] = useState("");
+  const [submitting, setSubmitting] = useState(false);
   const [formData, setFormData] = useState({
     accountType: "individual",
     bio: "",
@@ -26,12 +30,37 @@ function EditProfile() {
     crNumber: "",
   });
 
+  useEffect(() => {
+    if (!user) return;
+
+    async function loadProfile() {
+      try {
+        const profile = await userService.show(user._id);
+        setFormData({
+          accountType: profile.accountType,
+          bio: profile.bio || "",
+          skills: (profile.skills || []).join(", "),
+          area: profile.area || "",
+          whatsappNumber: profile.whatsappNumber || "",
+          companyName: profile.companyName || "",
+          crNumber: profile.crNumber || "",
+        });
+      } catch (err) {
+        setError(err.response?.data?.err || "Could not load your profile.");
+      }
+    }
+
+    loadProfile();
+  }, [user]);
+
   function handleChange(event) {
     setFormData({ ...formData, [event.target.name]: event.target.value });
   }
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault();
+    setError("");
+    setSubmitting(true);
 
     const profileData = {
       bio: formData.bio,
@@ -48,12 +77,30 @@ function EditProfile() {
       profileData.crNumber = formData.crNumber;
     }
 
-    console.log(profileData);
+    try {
+      await userService.update(user._id, profileData);
+      navigate(`/profile/${user._id}`);
+    } catch (err) {
+      setError(err.response?.data?.err || "Could not save your profile.");
+      setSubmitting(false);
+    }
+  }
+
+  if (!user) {
+    return (
+      <main className="container">
+        <p className="muted">
+          Please <Link to="/sign-in">sign in</Link> to edit your profile.
+        </p>
+      </main>
+    );
   }
 
   return (
     <main className="container">
       <h1>Edit profile</h1>
+
+      {error && <p className="error">{error}</p>}
 
       <form className="edit-profile-form" onSubmit={handleSubmit}>
         <label htmlFor="bio">Bio</label>
@@ -121,8 +168,10 @@ function EditProfile() {
         )}
 
         <div className="edit-profile-actions">
-          <button type="submit">Save</button>
-          <Link to="/">Cancel</Link>
+          <button type="submit" disabled={submitting}>
+            {submitting ? "Saving..." : "Save"}
+          </button>
+          <Link to={`/profile/${user._id}`}>Cancel</Link>
         </div>
       </form>
     </main>
