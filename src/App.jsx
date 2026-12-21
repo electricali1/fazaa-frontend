@@ -1,6 +1,7 @@
 import { useState } from "react";
-import { Routes, Route } from "react-router";
+import { Routes, Route, Navigate } from "react-router";
 import Navbar from "./components/Navbar";
+import ProtectedRoute from "./components/ProtectedRoute";
 import { logout } from "./services/authService";
 import Landing from "./pages/Landing/Landing";
 import SignupPage from "./pages/SignupPage";
@@ -20,7 +21,13 @@ function getUserFromToken() {
 
   if (!token) return null;
 
-  return JSON.parse(atob(token.split(".")[1]));
+  const payload = JSON.parse(atob(token.split(".")[1]));
+  if (payload.exp && payload.exp * 1000 < Date.now()) {
+    localStorage.removeItem("token");
+    return null;
+  }
+
+  return payload;
 }
 
 function App() {
@@ -37,17 +44,65 @@ function App() {
 
       <Routes>
         <Route path="/" element={<Landing />} />
-        <Route path="/sign-up" element={<SignupPage />} />
-        <Route path="/sign-in" element={<SignInPage setUser={setUser} />} />
+        <Route
+          path="/sign-up"
+          element={user ? <Navigate to="/tasks" replace /> : <SignupPage />}
+        />
+        <Route
+          path="/sign-in"
+          element={user ? <Navigate to="/tasks" replace /> : <SignInPage setUser={setUser} />}
+        />
         <Route path="/tasks" element={<TaskList />} />
-        <Route path="/tasks/new" element={<TaskForm user={user} />} />
+        <Route
+          path="/tasks/new"
+          element={
+            <ProtectedRoute user={user}>
+              <TaskForm user={user} />
+            </ProtectedRoute>
+          }
+        />
         <Route path="/tasks/:taskId" element={<TaskDetails user={user} />} />
-        <Route path="/tasks/:taskId/edit" element={<TaskForm user={user} />} />
-        <Route path="/my-tasks" element={<MyTasks user={user} />} />
-        <Route path="/my-applications" element={<MyApplications user={user} />} />
-        <Route path="/profile/edit" element={<EditProfile user={user} />} />
+        <Route
+          path="/tasks/:taskId/edit"
+          element={
+            <ProtectedRoute user={user}>
+              <TaskForm user={user} />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/my-tasks"
+          element={
+            <ProtectedRoute user={user}>
+              <MyTasks user={user} />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/my-applications"
+          element={
+            <ProtectedRoute user={user}>
+              <MyApplications user={user} />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/profile/edit"
+          element={
+            <ProtectedRoute user={user}>
+              <EditProfile user={user} />
+            </ProtectedRoute>
+          }
+        />
         <Route path="/profile/:userId" element={<Profile user={user} />} />
-        <Route path="/notifications" element={<Notifications user={user} />} />
+        <Route
+          path="/notifications"
+          element={
+            <ProtectedRoute user={user}>
+              <Notifications user={user} />
+            </ProtectedRoute>
+          }
+        />
 
         {/* any url that is not listed above */}
         <Route path="*" element={<NotFound />} />
