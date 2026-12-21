@@ -47,3 +47,30 @@
   padding: 0.1rem 0.5rem;
   border-radius: 999px;
 }
+
+.task-details-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 1.25rem;
+}
+
+.task-details-actions button,
+.task-details-edit {
+  padding: 0.45rem 1rem;
+  border-radius: var(--radius);
+  border: 1px solid darkgreen;
+  background-color: var(--surface);
+  color: darkgreen;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.task-details-edit:hover {
+  text-decoration: none;
+}
+
+.task-details-actions .task-details-delete {
+  border-color: var(--danger);
+  color: var(--danger);
+}

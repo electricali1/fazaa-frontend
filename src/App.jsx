@@ -41,7 +41,7 @@ function App() {
         <Route path="/sign-in" element={<SignInPage setUser={setUser} />} />
         <Route path="/tasks" element={<TaskList />} />
         <Route path="/tasks/new" element={<TaskForm user={user} />} />
-        <Route path="/tasks/:taskId" element={<TaskDetails />} />
+        <Route path="/tasks/:taskId" element={<TaskDetails user={user} />} />
         <Route path="/tasks/:taskId/edit" element={<TaskForm user={user} />} />
         <Route path="/my-tasks" element={<MyTasks />} />
         <Route path="/my-applications" element={<MyApplications />} />
