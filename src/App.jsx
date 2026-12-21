@@ -46,7 +46,7 @@ function App() {
         <Route path="/my-tasks" element={<MyTasks user={user} />} />
         <Route path="/my-applications" element={<MyApplications user={user} />} />
         <Route path="/profile/edit" element={<EditProfile />} />
-        <Route path="/profile/:userId" element={<Profile />} />
+        <Route path="/profile/:userId" element={<Profile user={user} />} />
         <Route path="/notifications" element={<Notifications />} />
 
         {/* any url that is not listed above */}
