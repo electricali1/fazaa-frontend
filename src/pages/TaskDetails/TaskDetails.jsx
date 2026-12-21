@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from "react-router";
 import * as taskService from "../../services/taskService";
 import * as applicationService from "../../services/applicationService";
 import ApplicationForm from "../../components/ApplicationForm";
+import ApplicantsList from "../../components/ApplicantsList";
 import { formatPrice, formatTime, whatsappLink } from "../../utils/format";
 import "./TaskDetails.css";
 
@@ -79,6 +80,15 @@ function TaskDetails({ user }) {
       navigate("/my-tasks");
     } catch (err) {
       setError(err.response?.data?.err || "Could not delete the task.");
+    }
+  }
+
+  async function reloadTask() {
+    try {
+      const data = await taskService.show(taskId);
+      setTask(data);
+    } catch (err) {
+      setError(err.response?.data?.err || "Could not load the task.");
     }
   }
 
@@ -164,6 +174,15 @@ function TaskDetails({ user }) {
           Rating: {task.owner.ratingAvg} ({task.owner.ratingCount} reviews)
         </p>
       </section>
+
+      {isOwner && (
+        <ApplicantsList
+          taskId={task._id}
+          workersNeeded={task.workersNeeded}
+          taskStatus={task.status}
+          onAccepted={reloadTask}
+        />
+      )}
 
       {!isOwner && (
         <section className="task-details-apply">
