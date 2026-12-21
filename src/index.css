@@ -29,6 +29,12 @@ body {
   line-height: 1.5;
 }
 
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
 img {
   max-width: 100%;
   display: block;
@@ -52,6 +58,7 @@ textarea {
 
 /* ===== Small helpers ===== */
 .container {
+  width: 100%;
   max-width: 1100px;
   margin: 0 auto;
   padding: 2rem 1rem;
