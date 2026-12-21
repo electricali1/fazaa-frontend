@@ -31,4 +31,9 @@ function timeAgo(date) {
   return `${days}d ago`;
 }
 
-export { formatTime, formatPrice, timeAgo };
+function whatsappLink(number) {
+  const digits = String(number).replace(/\D/g, "");
+  return `https://wa.me/973${digits.slice(-8)}`;
+}
+
+export { formatTime, formatPrice, timeAgo, whatsappLink };
