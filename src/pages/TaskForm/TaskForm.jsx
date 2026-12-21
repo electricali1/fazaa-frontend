@@ -1,5 +1,7 @@
-import { useState } from "react";
-import { useParams } from "react-router";
+import { useEffect, useState } from "react";
+import { Link, useNavigate, useParams } from "react-router";
+import * as taskService from "../../services/taskService";
+import * as categoryService from "../../services/categoryService";
 import "./TaskForm.css";
 
 const areas = [
@@ -15,12 +17,22 @@ const areas = [
   "Other",
 ];
 
-function TaskForm() {
+function toDateTimeInput(date) {
+  if (!date) return "";
+  const local = new Date(date);
+  local.setMinutes(local.getMinutes() - local.getTimezoneOffset());
+  return local.toISOString().slice(0, 16);
+}
+
+function TaskForm({ user }) {
   const { taskId } = useParams();
   const isEdit = Boolean(taskId);
+  const navigate = useNavigate();
 
-  const [categories] = useState([]);
+  const [categories, setCategories] = useState([]);
   const [error, setError] = useState("");
+  const [notAllowed, setNotAllowed] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
   const [formData, setFormData] = useState({
     title: "",
     description: "",
@@ -36,12 +48,59 @@ function TaskForm() {
     deadline: "",
   });
 
+  useEffect(() => {
+    async function loadCategories() {
+      try {
+        const data = await categoryService.index();
+        setCategories(data);
+      } catch {
+        setError("Could not load categories.");
+      }
+    }
+
+    loadCategories();
+  }, []);
+
+  useEffect(() => {
+    if (!isEdit || !user) return;
+
+    async function loadTask() {
+      try {
+        const task = await taskService.show(taskId);
+
+        if (task.owner._id !== user._id) {
+          setNotAllowed(true);
+          return;
+        }
+
+        setFormData({
+          title: task.title,
+          description: task.description,
+          category: task.category._id,
+          tags: task.tags.join(", "),
+          paymentType: task.paymentType,
+          price: task.price,
+          hours: task.estimatedTime ? Math.floor(task.estimatedTime / 60) : "",
+          minutes: task.estimatedTime ? task.estimatedTime % 60 : "",
+          workersNeeded: task.workersNeeded,
+          area: task.area || "",
+          scheduledFor: toDateTimeInput(task.scheduledFor),
+          deadline: task.deadline ? task.deadline.slice(0, 10) : "",
+        });
+      } catch (err) {
+        setError(err.response?.data?.err || "Could not load the task.");
+      }
+    }
+
+    loadTask();
+  }, [isEdit, taskId, user]);
+
   function handleChange(event) {
     setError("");
     setFormData({ ...formData, [event.target.name]: event.target.value });
   }
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault();
 
     const estimatedTime =
@@ -65,11 +124,39 @@ function TaskForm() {
       estimatedTime: estimatedTime,
       workersNeeded: Number(formData.workersNeeded),
       area: formData.area,
-      scheduledFor: formData.scheduledFor,
-      deadline: formData.deadline,
+      scheduledFor: formData.scheduledFor || null,
+      deadline: formData.deadline || null,
     };
 
-    console.log(taskData);
+    try {
+      setSubmitting(true);
+      const savedTask = isEdit
+        ? await taskService.update(taskId, taskData)
+        : await taskService.create(taskData);
+      navigate(`/tasks/${savedTask._id}`);
+    } catch (err) {
+      setError(err.response?.data?.err || "Could not save the task.");
+      setSubmitting(false);
+    }
+  }
+
+  if (!user) {
+    return (
+      <main className="container">
+        <p className="muted">
+          Please <Link to="/sign-in">sign in</Link> to post a task.
+        </p>
+      </main>
+    );
+  }
+
+  if (notAllowed) {
+    return (
+      <main className="container">
+        <p className="error">You can only edit your own tasks.</p>
+        <Link to={`/tasks/${taskId}`}>Back to the task</Link>
+      </main>
+    );
   }
 
   return (
@@ -231,7 +318,9 @@ function TaskForm() {
           onChange={handleChange}
         />
 
-        <button type="submit">{isEdit ? "Save changes" : "Post task"}</button>
+        <button type="submit" disabled={submitting}>
+          {submitting ? "Saving..." : isEdit ? "Save changes" : "Post task"}
+        </button>
       </form>
     </main>
   );

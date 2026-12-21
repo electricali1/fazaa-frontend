@@ -1,10 +1,48 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router";
+import * as taskService from "../../services/taskService";
 import { formatPrice } from "../../utils/format";
 import "./MyTasks.css";
 
-function MyTasks() {
-  const [tasks] = useState([]);
+function MyTasks({ user }) {
+  const [tasks, setTasks] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    if (!user) return;
+
+    async function loadMyTasks() {
+      try {
+        const data = await taskService.mine();
+        setTasks(data);
+      } catch (err) {
+        setError(err.response?.data?.err || "Could not load your tasks.");
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    loadMyTasks();
+  }, [user]);
+
+  if (!user) {
+    return (
+      <main className="container">
+        <p className="muted">
+          Please <Link to="/sign-in">sign in</Link> to see your tasks.
+        </p>
+      </main>
+    );
+  }
+
+  if (loading) {
+    return (
+      <main className="container">
+        <p className="muted">Loading...</p>
+      </main>
+    );
+  }
 
   return (
     <main className="container">
@@ -14,6 +52,8 @@ function MyTasks() {
           + Post a task
         </Link>
       </div>
+
+      {error && <p className="error">{error}</p>}
 
       {tasks.length === 0 ? (
         <p className="muted">You haven't posted any tasks yet.</p>
