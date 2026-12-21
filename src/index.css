@@ -1,7 +1,7 @@
 /* ===== Theme variables (change colors here, every page uses them) ===== */
 :root {
-  --primary: #0f766e;      /* main teal: buttons, links */
-  --primary-dark: #115e59; /* hover color */
+  --primary: #006400;      /* main green: buttons, links */
+  --primary-dark: #004d00; /* hover color */
   --secondary: #f59e0b;    /* amber: highlights, badges */
   --background: #f8fafc;   /* page background */
   --surface: #ffffff;      /* cards, forms, navbar */

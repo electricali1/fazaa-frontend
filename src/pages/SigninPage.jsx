@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router';
 
 import { signIn } from '../services/authService';
+import './AuthForm.css';
 
 
 const SignInForm = ({ setUser }) => {
@@ -32,8 +33,8 @@ const SignInForm = ({ setUser }) => {
   return (
     <main className='container'>
       <h1>Sign In</h1>
-      <p className='error'>{error}</p>
-      <form autoComplete='off' onSubmit={handleSubmit}>
+      {error && <p className='error'>{error}</p>}
+      <form className='auth-form' autoComplete='off' onSubmit={handleSubmit}>
         <div>
           <label htmlFor='username'>Username:</label>
           <input
