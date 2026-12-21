@@ -74,3 +74,46 @@
   border-color: var(--danger);
   color: var(--danger);
 }
+
+.task-details-apply {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.task-details-apply a {
+  color: darkgreen;
+  font-weight: 600;
+}
+
+.application-status {
+  text-transform: capitalize;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #fff;
+  padding: 0.1rem 0.6rem;
+  border-radius: 999px;
+}
+
+.application-status-pending {
+  background-color: #2563eb;
+}
+
+.application-status-accepted {
+  background-color: darkgreen;
+}
+
+.application-status-rejected {
+  background-color: var(--danger);
+}
+
+.task-details-apply .task-details-whatsapp {
+  display: inline-block;
+  margin-top: 0.5rem;
+  padding: 0.5rem 1.2rem;
+  border-radius: var(--radius);
+  background-color: #25d366;
+  color: #fff;
+}

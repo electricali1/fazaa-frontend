@@ -1,8 +1,19 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
 import * as taskService from "../../services/taskService";
-import { formatPrice, formatTime } from "../../utils/format";
+import * as applicationService from "../../services/applicationService";
+import ApplicationForm from "../../components/ApplicationForm";
+import { formatPrice, formatTime, whatsappLink } from "../../utils/format";
 import "./TaskDetails.css";
+
+async function findMyApplication(taskId) {
+  try {
+    const applications = await applicationService.mine();
+    return applications.find((a) => a.task?._id === taskId) || null;
+  } catch {
+    return null;
+  }
+}
 
 function TaskDetails({ user }) {
   const { taskId } = useParams();
@@ -11,6 +22,8 @@ function TaskDetails({ user }) {
   const [task, setTask] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [myApplication, setMyApplication] = useState(null);
+  const [editingApplication, setEditingApplication] = useState(false);
 
   useEffect(() => {
     async function loadTask() {
@@ -26,6 +39,37 @@ function TaskDetails({ user }) {
 
     loadTask();
   }, [taskId]);
+
+  useEffect(() => {
+    async function loadMyApplication() {
+      if (!user) return;
+      setMyApplication(await findMyApplication(taskId));
+    }
+
+    loadMyApplication();
+  }, [user, taskId]);
+
+  async function handleApply(applicationData) {
+    await applicationService.apply(taskId, applicationData);
+    setMyApplication(await findMyApplication(taskId));
+  }
+
+  async function handleUpdateApplication(applicationData) {
+    await applicationService.update(myApplication._id, applicationData);
+    setMyApplication(await findMyApplication(taskId));
+    setEditingApplication(false);
+  }
+
+  async function handleWithdraw() {
+    if (!window.confirm("Withdraw your application?")) return;
+
+    try {
+      await applicationService.withdraw(myApplication._id);
+      setMyApplication(null);
+    } catch (err) {
+      setError(err.response?.data?.err || "Could not withdraw the application.");
+    }
+  }
 
   async function handleDelete() {
     if (!window.confirm("Delete this task?")) return;
@@ -120,6 +164,73 @@ function TaskDetails({ user }) {
           Rating: {task.owner.ratingAvg} ({task.owner.ratingCount} reviews)
         </p>
       </section>
+
+      {!isOwner && (
+        <section className="task-details-apply">
+          <h2>Apply for this task</h2>
+
+          {!user && (
+            <p>
+              <Link to="/sign-in">Sign in</Link> to apply for this task.
+            </p>
+          )}
+
+          {user && !myApplication && task.status === "open" && (
+            <ApplicationForm submitLabel="Apply" onSubmit={handleApply} />
+          )}
+
+          {user && !myApplication && task.status !== "open" && (
+            <p className="muted">This task is not taking applications.</p>
+          )}
+
+          {user && myApplication && (
+            <div>
+              <p>
+                Your application:{" "}
+                <span className={`application-status application-status-${myApplication.status}`}>
+                  {myApplication.status}
+                </span>
+              </p>
+              {myApplication.message && <p>{myApplication.message}</p>}
+              {myApplication.proposedPrice !== undefined && (
+                <p className="muted">Your price: {myApplication.proposedPrice} BD</p>
+              )}
+
+              {myApplication.status === "pending" && !editingApplication && (
+                <div className="task-details-actions">
+                  <button type="button" onClick={() => setEditingApplication(true)}>
+                    Edit
+                  </button>
+                  <button type="button" className="task-details-delete" onClick={handleWithdraw}>
+                    Withdraw
+                  </button>
+                </div>
+              )}
+
+              {myApplication.status === "pending" && editingApplication && (
+                <ApplicationForm
+                  initialMessage={myApplication.message || ""}
+                  initialPrice={myApplication.proposedPrice ?? ""}
+                  submitLabel="Save"
+                  onSubmit={handleUpdateApplication}
+                  onCancel={() => setEditingApplication(false)}
+                />
+              )}
+
+              {myApplication.status === "accepted" && myApplication.task.owner?.whatsappNumber && (
+                <a
+                  className="task-details-whatsapp"
+                  href={whatsappLink(myApplication.task.owner.whatsappNumber)}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Message the owner on WhatsApp
+                </a>
+              )}
+            </div>
+          )}
+        </section>
+      )}
     </main>
   );
 }

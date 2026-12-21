@@ -1,0 +1,43 @@
+.application-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.application-form label {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.application-form textarea,
+.application-form input {
+  padding: 0.5rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 0.6rem;
+}
+
+.application-form-buttons {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.application-form-buttons button {
+  padding: 0.5rem 1.2rem;
+  border-radius: var(--radius);
+  border: 1px solid darkgreen;
+  background-color: darkgreen;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.application-form-buttons button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.application-form-buttons .application-form-cancel {
+  background-color: var(--surface);
+  color: darkgreen;
+}
