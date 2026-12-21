@@ -47,7 +47,7 @@ function App() {
         <Route path="/my-applications" element={<MyApplications user={user} />} />
         <Route path="/profile/edit" element={<EditProfile user={user} />} />
         <Route path="/profile/:userId" element={<Profile user={user} />} />
-        <Route path="/notifications" element={<Notifications />} />
+        <Route path="/notifications" element={<Notifications user={user} />} />
 
         {/* any url that is not listed above */}
         <Route path="*" element={<NotFound />} />
