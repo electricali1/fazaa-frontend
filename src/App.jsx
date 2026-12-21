@@ -43,7 +43,7 @@ function App() {
         <Route path="/tasks/new" element={<TaskForm user={user} />} />
         <Route path="/tasks/:taskId" element={<TaskDetails user={user} />} />
         <Route path="/tasks/:taskId/edit" element={<TaskForm user={user} />} />
-        <Route path="/my-tasks" element={<MyTasks />} />
+        <Route path="/my-tasks" element={<MyTasks user={user} />} />
         <Route path="/my-applications" element={<MyApplications />} />
         <Route path="/profile/edit" element={<EditProfile />} />
         <Route path="/profile/:userId" element={<Profile />} />
