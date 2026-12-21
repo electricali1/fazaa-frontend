@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import * as applicationService from '../services/applicationService'
 import { whatsappLink } from '../utils/format'
+import ReviewForm from './ReviewForm'
 import './ApplicantsList.css'
 
 function ApplicantsList({ taskId, workersNeeded, taskStatus, onAccepted }) {
@@ -116,6 +117,14 @@ function ApplicantsList({ taskId, workersNeeded, taskStatus, onAccepted }) {
               >
                 Message on WhatsApp
               </a>
+            )}
+
+            {application.status === 'accepted' && taskStatus === 'done' && (
+              <ReviewForm
+                taskId={taskId}
+                reviewee={application.helper._id}
+                revieweeName={application.helper.username}
+              />
             )}
           </li>
         ))}

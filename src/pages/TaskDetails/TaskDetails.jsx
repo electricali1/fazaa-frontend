@@ -4,6 +4,7 @@ import * as taskService from "../../services/taskService";
 import * as applicationService from "../../services/applicationService";
 import ApplicationForm from "../../components/ApplicationForm";
 import ApplicantsList from "../../components/ApplicantsList";
+import ReviewForm from "../../components/ReviewForm";
 import { formatPrice, formatTime, whatsappLink } from "../../utils/format";
 import "./TaskDetails.css";
 
@@ -245,6 +246,14 @@ function TaskDetails({ user }) {
                 >
                   Message the owner on WhatsApp
                 </a>
+              )}
+
+              {myApplication.status === "accepted" && task.status === "done" && (
+                <ReviewForm
+                  taskId={task._id}
+                  reviewee={task.owner._id}
+                  revieweeName={task.owner.username}
+                />
               )}
             </div>
           )}
