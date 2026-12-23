@@ -3,6 +3,7 @@ import { Link, useParams } from "react-router";
 import * as userService from "../../services/userService";
 import * as reviewService from "../../services/reviewService";
 import StarRating from "../../components/StarRating";
+import { whatsappLink } from "../../utils/format";
 import "./Profile.css";
 
 function Profile({ user }) {
@@ -83,6 +84,17 @@ function Profile({ user }) {
               </span>
             ))}
           </div>
+        )}
+
+        {user && user._id !== profile._id && profile.whatsappNumber && (
+          <a
+            className="profile-whatsapp"
+            href={whatsappLink(profile.whatsappNumber)}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Message on WhatsApp
+          </a>
         )}
 
         {user && user._id === profile._id && (
