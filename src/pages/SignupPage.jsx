@@ -11,10 +11,11 @@ function Signup() {
     email: "",
     password: "",
     passwordConf: "",
+    whatsappNumber: "",
   });
   const [ submitting, setSubmitting ] = useState(false)
 
-  const { username, email, password, passwordConf } = formData;
+  const { username, email, password, passwordConf, whatsappNumber } = formData;
 
   function handleChange(event){
     setError("");
@@ -27,7 +28,11 @@ function Signup() {
     event.preventDefault();
     try {
       setSubmitting(true)
-      await signUp(formData);
+      const userData = { username, email, password };
+      if (whatsappNumber.trim()) {
+        userData.whatsappNumber = whatsappNumber.trim();
+      }
+      await signUp(userData);
       navigate('/sign-in')
     } catch (err) {
       setError(err.response?.data?.err || "Something went wrong, try again");
@@ -87,6 +92,20 @@ function Signup() {
             onChange={handleChange}
             required
           />
+        </div>
+        <div>
+          <label htmlFor="whatsappNumber">WhatsApp number (optional):</label>
+          <input
+            type="tel"
+            id="whatsappNumber"
+            value={whatsappNumber}
+            name="whatsappNumber"
+            placeholder="3XXXXXXX"
+            pattern="(\+973)?[0-9]{8}"
+            title="8 digits, you can start with +973"
+            onChange={handleChange}
+          />
+          <small className="muted">So people can contact you after a task is accepted.</small>
         </div>
         <div>
           <button disabled={isFormInvalid() || submitting}>{submitting ? 'Signing up...' : 'Sign Up'}</button>
