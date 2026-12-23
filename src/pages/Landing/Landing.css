@@ -1,10 +1,25 @@
 .landing-hero {
-  padding: 2rem 0;
+  padding: 2.5rem 2rem;
+  margin-bottom: 2rem;
+  background: linear-gradient(135deg, #dcfce7, #f0fdf4);
+  border: 1px solid #bbf7d0;
+  border-radius: var(--radius);
 }
 
 .landing-hero h1 {
-  font-size: 2rem;
+  font-size: 2.2rem;
   margin-bottom: 0.5rem;
+  color: darkgreen;
+}
+
+@media (max-width: 700px) {
+  .landing-hero {
+    padding: 1.5rem 1rem;
+  }
+
+  .landing-hero h1 {
+    font-size: 1.7rem;
+  }
 }
 
 .landing-buttons {

@@ -7,11 +7,14 @@
   border: 1px solid var(--border);
   border-radius: var(--radius);
   color: var(--text);
+  transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
 }
 
 .task-card:hover {
   text-decoration: none;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transform: translateY(-2px);
+  border-color: #bbf7d0;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
 }
 
 .task-card-top {
