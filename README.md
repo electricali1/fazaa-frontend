@@ -4,8 +4,8 @@ Fazaa is a website where people in Bahrain post small tasks they need help with,
 
 This repo is the **React app**. The API is in [Fazaa-backend](https://github.com/electricali1/Fazaa-backend).
 
-**Live site:** _add the Netlify link here_
-**Live API:** _add the Render link here_
+**Live site:** https://fazaa-bh.netlify.app
+**Live API:** https://fazaa-backend-sqr9.onrender.com
 
 ## Screenshots
 
