@@ -152,6 +152,16 @@ function TaskDetails({ user }) {
         <p>Estimated time: {formatTime(task.estimatedTime)}</p>
         <p>Helpers needed: {task.workersNeeded}</p>
         <p>Area: {task.area}</p>
+        {task.locationLink && (
+          <a
+            className="task-details-map"
+            href={task.locationLink}
+            target="_blank"
+            rel="noreferrer"
+          >
+            📍 Open location in Google Maps
+          </a>
+        )}
         {task.scheduledFor && (
           <p>When: {new Date(task.scheduledFor).toLocaleString()}</p>
         )}

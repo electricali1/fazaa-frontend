@@ -44,9 +44,11 @@ function TaskForm({ user }) {
     minutes: "",
     workersNeeded: 1,
     area: "",
+    locationLink: "",
     scheduledFor: "",
     deadline: "",
   });
+  const [locating, setLocating] = useState(false);
 
   useEffect(() => {
     async function loadCategories() {
@@ -84,6 +86,7 @@ function TaskForm({ user }) {
           minutes: task.estimatedTime ? task.estimatedTime % 60 : "",
           workersNeeded: task.workersNeeded,
           area: task.area || "",
+          locationLink: task.locationLink || "",
           scheduledFor: toDateTimeInput(task.scheduledFor),
           deadline: task.deadline ? task.deadline.slice(0, 10) : "",
         });
@@ -98,6 +101,30 @@ function TaskForm({ user }) {
   function handleChange(event) {
     setError("");
     setFormData({ ...formData, [event.target.name]: event.target.value });
+  }
+
+  // asks the browser for the user's location and turns it into a Google Maps link
+  function handleUseMyLocation() {
+    if (!navigator.geolocation) {
+      setError("Your browser does not support location.");
+      return;
+    }
+
+    setLocating(true);
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        const { latitude, longitude } = position.coords;
+        setFormData((current) => ({
+          ...current,
+          locationLink: `https://www.google.com/maps?q=${latitude},${longitude}`,
+        }));
+        setLocating(false);
+      },
+      () => {
+        setError("Could not get your location. Please allow location access.");
+        setLocating(false);
+      }
+    );
   }
 
   async function handleSubmit(event) {
@@ -124,6 +151,7 @@ function TaskForm({ user }) {
       estimatedTime: estimatedTime,
       workersNeeded: Number(formData.workersNeeded),
       area: formData.area,
+      locationLink: formData.locationLink.trim(),
       scheduledFor: formData.scheduledFor || null,
       deadline: formData.deadline || null,
     };
@@ -299,6 +327,26 @@ function TaskForm({ user }) {
             </option>
           ))}
         </select>
+
+        <label htmlFor="locationLink">Location (Google Maps link, optional)</label>
+        <div className="task-form-location">
+          <input
+            type="url"
+            id="locationLink"
+            name="locationLink"
+            placeholder="https://www.google.com/maps?q=..."
+            value={formData.locationLink}
+            onChange={handleChange}
+          />
+          <button
+            type="button"
+            className="task-form-location-button"
+            onClick={handleUseMyLocation}
+            disabled={locating}
+          >
+            {locating ? "Finding you..." : "Use my current location"}
+          </button>
+        </div>
 
         <label htmlFor="scheduledFor">When do you need it?</label>
         <input
