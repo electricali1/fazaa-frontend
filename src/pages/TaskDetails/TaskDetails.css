@@ -117,3 +117,18 @@
   background-color: #25d366;
   color: #fff;
 }
+
+.task-details-map {
+  display: inline-block;
+  margin: 0.4rem 0;
+  padding: 0.4rem 1rem;
+  border: 1px solid darkgreen;
+  border-radius: var(--radius);
+  color: darkgreen;
+  font-weight: 600;
+}
+
+.task-details-map:hover {
+  text-decoration: none;
+  background-color: #dcfce7;
+}
