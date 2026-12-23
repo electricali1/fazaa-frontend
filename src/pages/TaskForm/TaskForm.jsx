@@ -103,7 +103,6 @@ function TaskForm({ user }) {
     setFormData({ ...formData, [event.target.name]: event.target.value });
   }
 
-  // asks the browser for the user's location and turns it into a Google Maps link
   function handleUseMyLocation() {
     if (!navigator.geolocation) {
       setError("Your browser does not support location.");
