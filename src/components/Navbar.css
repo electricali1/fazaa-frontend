@@ -6,6 +6,10 @@
   padding: 1rem 1.5rem;
   background-color: var(--surface);
   border-bottom: 1px solid var(--border);
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.05);
+  position: sticky;
+  top: 0;
+  z-index: 10;
 }
 
 .navbar-logo {
@@ -32,6 +36,12 @@
 .navbar-links a {
   margin: 0;
   color: var(--text);
+  font-weight: 500;
+}
+
+.navbar-links a:hover {
+  color: darkgreen;
+  text-decoration: none;
 }
 
 .navbar-links button {

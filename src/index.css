@@ -75,3 +75,35 @@ textarea {
 nav a {
   margin-right: 10px;
 }
+
+/* ===== Final touches: smoother look ===== */
+body {
+  -webkit-font-smoothing: antialiased;
+}
+
+h1 {
+  margin-bottom: 0.75rem;
+  letter-spacing: -0.02em;
+}
+
+button {
+  transition: opacity 0.15s, background-color 0.15s, transform 0.15s;
+}
+
+button:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* green focus ring on every input so users see where they are typing */
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(0, 100, 0, 0.15);
+}
