@@ -1,7 +1,6 @@
 import { Link } from "react-router";
 import "./NotFound.css";
 
-// shows when the url doesn't match any route
 function NotFound() {
   return (
     <main className="container">

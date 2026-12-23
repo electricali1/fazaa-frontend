@@ -105,7 +105,6 @@ function App() {
           }
         />
 
-        {/* any url that is not listed above */}
         <Route path="*" element={<NotFound />} />
       </Routes>
 
